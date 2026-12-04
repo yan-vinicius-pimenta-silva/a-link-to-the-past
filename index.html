@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1018">
+  <meta name="description" content="Portfólio de Yan Vinícius Pimenta Silva, desenvolvedor de software e analista de sistemas. Projetos de computação, automação e jogos.">
+  <title>A Link To The Past · Yan Vinícius Pimenta Silva</title>
+  <link rel="icon" href="./selo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="identity" href="#inicio">A Link To The Past</a>
+      <nav aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="nome">
+      <picture class="hero-art">
+        <source media="(max-width: 650px)" srcset="./ruinas-ao-luar-mobile.webp">
+        <img src="./ruinas-ao-luar.webp" alt="" width="1536" height="1024" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-content">
+        <p class="role">Software Developer &amp; Systems Analyst</p>
+        <h1 id="nome">Yan Vinícius<br>Pimenta Silva</h1>
+        <p class="lead">Desenvolvo software e exploro como os sistemas funcionam por baixo da interface, da programação de baixo nível à segurança da informação.</p>
+        <div class="hero-links">
+          <a class="button" href="#projetos">Explorar projetos</a>
+          <a class="text-link" href="https://github.com/yan-vinicius-pimenta-silva">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="work wrap" id="projetos" aria-labelledby="projetos-titulo">
+      <header class="section-heading">
+        <span class="torch" aria-hidden="true"></span>
+        <h2 id="projetos-titulo">Projetos em destaque</h2>
+        <span class="torch" aria-hidden="true"></span>
+      </header>
+      <div class="projects">
+        <article>
+          <p class="category">Automação industrial · Ciência de dados</p>
+          <h3>ClusterGuard-SCADA</h3>
+          <p>Projeto acadêmico em equipe que usa K-means para estudar perfis de tráfego Modbus TCP em um ambiente SCADA.</p>
+          <a href="https://github.com/VictorTazoi/ClusterGuard-SCADA">Ver ClusterGuard-SCADA no GitHub</a>
+        </article>
+        <article>
+          <p class="category">Sistemas operacionais</p>
+          <h3>Simulador de Sistemas Operacionais</h3>
+          <p>Simulador em equipe que visualiza processos, threads e escalonamento.</p>
+          <a href="https://github.com/grupo-fho/simulador-so">Ver o simulador no GitHub</a>
+        </article>
+        <article>
+          <p class="category">Game jam · Lua e LÖVE</p>
+          <h3>Fantasmas do Natal</h3>
+          <p>Jogo da GRAFHO Christmas Jam. Fiz a programação e o som, com arte de Daniel Remédio.</p>
+          <a href="https://yanvps01.itch.io/fantasmas-do-natal">Jogar no itch.io</a>
+        </article>
+        <article>
+          <p class="category">Web · TypeScript</p>
+          <h3>A Link To The Past</h3>
+          <p>Um catálogo interativo de projetos em forma de cartuchos. O aparelho muda de época conforme a linguagem do projeto.</p>
+          <a href="https://github.com/yan-vinicius-pimenta-silva/yan-vinicius-pimenta-silva/blob/main/portfolio/README.md">Conhecer o catálogo de cartuchos</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about wrap" id="sobre" aria-labelledby="sobre-titulo">
+      <h2 id="sobre-titulo">Sobre mim</h2>
+      <div>
+        <p>Sou desenvolvedor de software e analista de sistemas com formação em Engenharia da Computação em andamento. Gosto de entender como o software se conecta ao hardware e como pequenas decisões de implementação afetam eficiência e segurança.</p>
+        <ul class="interests" aria-label="Áreas de interesse">
+          <li>Programação de baixo nível</li>
+          <li>Segurança da informação</li>
+          <li>Sistemas embarcados</li>
+          <li>Desenvolvimento de jogos</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contato">
+    <div class="wrap footer-inner">
+      <h2>Contato</h2>
+      <nav aria-label="Perfis de contato">
+        <a href="https://github.com/yan-vinicius-pimenta-silva">GitHub</a>
+        <a href="https://www.linkedin.com/in/yan-vin%C3%ADcius-pimenta-silva-8692a5267/">LinkedIn</a>
+        <a href="https://yanvps01.itch.io/">itch.io</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

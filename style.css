@@ -1,0 +1,217 @@
+:root {
+  color-scheme: dark;
+  --night: #0c1018;
+  --ink: #f5eee0;
+  --muted: #c0c7d1;
+  --gold: #ebc88e;
+  --border: #cbb68d42;
+  --display: "Cinzel", Georgia, serif;
+  --text: "Source Sans 3", system-ui, sans-serif;
+  font: 100%/1.55 var(--text);
+  background: var(--night);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box }
+body, h1, h2, h3, p { margin: 0 }
+a { color: inherit; text-underline-offset: .28em }
+a:hover { color: var(--gold) }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px }
+.wrap { width: min(1160px, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem))); margin-inline: auto }
+.skip { position: absolute; z-index: 5; left: 1rem; top: 1rem; padding: .75rem; background: var(--night); translate: 0 -200% }
+.skip:focus { translate: 0 }
+section, footer { scroll-margin-top: 1.5rem }
+
+.top {
+  position: relative;
+  z-index: 2;
+  background: #090c12;
+  border-bottom: 1px solid var(--border);
+}
+
+.top-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.identity {
+  color: var(--gold);
+  text-decoration: none;
+  font: 700 clamp(.89rem, 2vw, 1.15rem)/1.2 var(--display);
+  letter-spacing: .06em;
+}
+
+.top nav, .footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem clamp(1rem, 3vw, 2.4rem);
+}
+
+.top nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.top nav a:hover { color: var(--gold) }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(760px, 84svh);
+  padding-block: clamp(4rem, 10vw, 8rem);
+  background: #111b2b;
+}
+
+.hero-art, .hero::after { position: absolute; z-index: -1; inset: 0 }
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 41% }
+.hero::after {
+  content: "";
+  background:
+    linear-gradient(0deg, var(--night), #0c101800 30%),
+    linear-gradient(90deg, #080b11a6, #080b1144 49%, transparent 70%);
+}
+
+.hero-content { padding-bottom: .25rem }
+.role, .category {
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  font-size: .83rem;
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600 }
+h1 {
+  font-size: clamp(2.8rem, 6.5vw, 6.1rem);
+  line-height: 1.02;
+  letter-spacing: -.052em;
+  margin: .72rem 0 1rem;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px #03070e;
+}
+
+.lead {
+  max-width: 32rem;
+  color: #ecedf0;
+  font-size: clamp(1.07rem, 2.1vw, 1.28rem);
+  text-shadow: 0 2px 9px #05070a;
+}
+
+.hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.65rem }
+.button, .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  font-weight: 700;
+}
+
+.button {
+  padding: .55rem 1.13rem;
+  color: #19131a;
+  background: #efce97;
+  border: 1px solid #ffdda6;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 3px #a4763d53, 0 0 26px #eead4a34;
+}
+.button:hover { color: #19131a; background: #ffe5b9 }
+.text-link { color: var(--ink) }
+
+.work { padding: clamp(2.5rem, 6vw, 5rem) 0 }
+.section-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: clamp(.72rem, 3.5vw, 2.1rem);
+  margin-bottom: clamp(1.6rem, 4vw, 2.7rem);
+}
+
+h2 { font-size: clamp(1.5rem, 3.4vw, 2.35rem); line-height: 1.16; text-wrap: balance }
+.torch { width: 1.1rem; height: 2.75rem; position: relative; flex: none }
+.torch::before, .torch::after { position: absolute; content: "" }
+.torch::before {
+  inset: 1.25rem .33rem 0;
+  background: linear-gradient(90deg, #33231f, #a36540 58%, #4f3024);
+  clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
+}
+
+.torch::after {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1.48rem;
+  border-radius: 55% 45% 54% 44% / 72% 59% 39% 28%;
+  background: radial-gradient(ellipse at 50% 77%, #fff2c2 2%, #ffc070 29%, #e87635 64%, #d05a2900 75%);
+  filter: drop-shadow(0 0 6px #ef8d44) drop-shadow(0 0 14px #ef8d4499);
+  transform-origin: bottom center;
+  animation: torchlight 2s ease-in-out infinite alternate;
+}
+
+.torch:last-child::after { animation-delay: -.8s }
+@keyframes torchlight {
+  from { transform: scale(.86, .94) rotate(-5deg); opacity: .75 }
+  to { transform: scale(1.04, 1.08) rotate(4deg); opacity: 1 }
+}
+
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem }
+.projects article {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #171f2b, #10141d 68%);
+  box-shadow: inset 0 0 0 3px #0e121baa;
+}
+
+.projects h3 { font-size: clamp(1.22rem, 2.75vw, 1.65rem); overflow-wrap: anywhere; line-height: 1.24 }
+.projects p:not(.category), .about p { color: var(--muted); font-size: 1.08rem }
+.projects a { justify-self: start; margin-top: .32rem; color: var(--gold); font-weight: 600 }
+.projects a:hover { color: #ffedca }
+
+.about {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) 2fr;
+  gap: 1rem 2rem;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.interests {
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .46rem;
+  list-style: none;
+}
+
+.interests li { border: 1px solid var(--border); padding: .26rem .64rem; color: var(--gold); font-size: .92rem }
+.footer { background: #090c12; border-top: 1px solid var(--border) }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .9rem 2rem; padding-block: 2rem }
+.footer h2 { font-size: 1.35rem }
+
+@media (max-width: 650px) {
+  .top-inner { padding-block: .85rem .52rem; flex-wrap: wrap; gap: .1rem 1.2rem }
+  .hero { min-height: min(710px, 100svh); align-items: end; padding-block: 14rem 3rem }
+  .hero-art img { object-position: 55% 30% }
+  .hero::after { background: linear-gradient(0deg, #0c1018, #0b0e16f6 9%, #0b0e16d5 29%, #0b0e1666 53%, transparent 76%) }
+  h1 { font-size: clamp(2.45rem, 10vw, 4rem) }
+  .role { background: #0c1018e0; width: fit-content; max-width: 100%; padding: .13rem .35rem }
+  .projects, .about { grid-template-columns: minmax(0, 1fr) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .torch::after { animation: none }
+}

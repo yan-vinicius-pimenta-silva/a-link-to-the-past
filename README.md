@@ -1,2 +1,7 @@
-# a-link-to-the-past
-Portfólio de Yan Vinícius Pimenta Silva · desenvolvimento, sistemas e jogos.
+# A Link To The Past
+
+Portfólio de Yan Vinícius Pimenta Silva, inspirado pelo visual do cinema dark fantasy dos anos 80.
+
+O site usa HTML e CSS e roda sem etapa de compilação. Para visualizar localmente, execute `python3 -m http.server 8000` na raiz e abra `http://localhost:8000/`.
+
+A arte das ruínas é original e foi gerada a partir da direção visual do projeto. As famílias tipográficas são Cinzel e Source Sans 3, servidas pelo Google Fonts.
