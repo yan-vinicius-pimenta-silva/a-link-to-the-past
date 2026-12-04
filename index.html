@@ -9,7 +9,7 @@
   <link rel="icon" href="./selo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Almendra+Display&family=Almendra:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -27,12 +27,15 @@
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="nome">
       <picture class="hero-art">
-        <source media="(max-width: 650px)" srcset="./ruinas-ao-luar-mobile.webp">
-        <img src="./ruinas-ao-luar.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <source media="(max-width: 650px)" srcset="./torre-ao-luar-mobile.webp">
+        <img src="./torre-ao-luar.webp" alt="" width="1536" height="1024" fetchpriority="high">
       </picture>
+      <div class="mist" aria-hidden="true"></div>
+      <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="wrap hero-content">
         <p class="role">Software Developer &amp; Systems Analyst</p>
-        <h1 id="nome">Yan Vinícius<br>Pimenta Silva</h1>
+        <h1 id="nome"><span class="name-line">Yan Vinícius</span>
+          <span class="name-line">Pimenta Silva</span></h1>
         <p class="lead">Desenvolvo software e exploro como os sistemas funcionam por baixo da interface, da programação de baixo nível à segurança da informação.</p>
         <div class="hero-links">
           <a class="button" href="#projetos">Explorar projetos</a>
@@ -97,6 +100,7 @@
         <a href="https://www.linkedin.com/in/yan-vin%C3%ADcius-pimenta-silva-8692a5267/">LinkedIn</a>
         <a href="https://yanvps01.itch.io/">itch.io</a>
       </nav>
+      <label class="motion-control"><input id="pause-motion" type="checkbox"> Pausar animações</label>
     </div>
   </footer>
 </body>

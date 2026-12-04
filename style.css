@@ -5,7 +5,8 @@
   --muted: #c0c7d1;
   --gold: #ebc88e;
   --border: #cbb68d42;
-  --display: "Cinzel", Georgia, serif;
+  --display: "Almendra", Georgia, serif;
+  --decorative: "Almendra Display", var(--display);
   --text: "Source Sans 3", system-ui, sans-serif;
   font: 100%/1.55 var(--text);
   background: var(--night);
@@ -40,8 +41,8 @@ section, footer { scroll-margin-top: 1.5rem }
 .identity {
   color: var(--gold);
   text-decoration: none;
-  font: 700 clamp(.89rem, 2vw, 1.15rem)/1.2 var(--display);
-  letter-spacing: .06em;
+  font: 700 clamp(1.12rem, 2.4vw, 1.45rem)/1.2 var(--display);
+  letter-spacing: .025em;
 }
 
 .top nav, .footer nav {
@@ -65,6 +66,7 @@ section, footer { scroll-margin-top: 1.5rem }
 .hero {
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: grid;
   align-items: center;
   min-height: min(760px, 84svh);
@@ -72,9 +74,13 @@ section, footer { scroll-margin-top: 1.5rem }
   background: #111b2b;
 }
 
-.hero-art, .hero::after { position: absolute; z-index: -1; inset: 0 }
-.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 41% }
+.hero-art { position: absolute; z-index: -3; inset: 0 }
+.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0% }
 .hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
   content: "";
   background:
     linear-gradient(0deg, var(--night), #0c101800 30%),
@@ -90,14 +96,23 @@ section, footer { scroll-margin-top: 1.5rem }
   font-size: .83rem;
 }
 
-h1, h2, h3 { font-family: var(--display); font-weight: 600 }
+h1, h2, h3 { font-family: var(--display); font-weight: 700 }
 h1 {
   font-size: clamp(2.8rem, 6.5vw, 6.1rem);
   line-height: 1.02;
-  letter-spacing: -.052em;
+  letter-spacing: -.026em;
   margin: .72rem 0 1rem;
-  text-wrap: balance;
   text-shadow: 0 2px 22px #03070e;
+}
+
+.name-line { display: block }
+.name-line::first-letter {
+  color: #f5d59a;
+  font-family: var(--decorative);
+  font-weight: 400;
+  font-size: 1.25em;
+  line-height: .78;
+  text-shadow: 0 0 16px #f5c97855, 0 2px 4px #0a0b10;
 }
 
 .lead {
@@ -205,13 +220,92 @@ h2 { font-size: clamp(1.5rem, 3.4vw, 2.35rem); line-height: 1.16; text-wrap: bal
 @media (max-width: 650px) {
   .top-inner { padding-block: .85rem .52rem; flex-wrap: wrap; gap: .1rem 1.2rem }
   .hero { min-height: min(710px, 100svh); align-items: end; padding-block: 14rem 3rem }
-  .hero-art img { object-position: 55% 30% }
+  .hero-art img { object-position: 67% 0% }
   .hero::after { background: linear-gradient(0deg, #0c1018, #0b0e16f6 9%, #0b0e16d5 29%, #0b0e1666 53%, transparent 76%) }
-  h1 { font-size: clamp(2.45rem, 10vw, 4rem) }
+  h1 { font-size: clamp(2.25rem, 9.4vw, 4rem) }
   .role { background: #0c1018e0; width: fit-content; max-width: 100%; padding: .13rem .35rem }
   .projects, .about { grid-template-columns: minmax(0, 1fr) }
 }
 
+.mist, .embers {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: clip;
+}
+
+.mist::before, .mist::after {
+  content: "";
+  position: absolute;
+  inset: 43% -22% 2%;
+  background:
+    radial-gradient(ellipse 40% 19% at 70% 63%, #a2c4ec42, transparent 80%),
+    radial-gradient(ellipse 36% 23% at 38% 41%, #7f9fcd39, transparent 83%),
+    radial-gradient(ellipse 40% 18% at 60% 83%, #d0e5ff2b, transparent 84%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+.mist::after {
+  inset: 29% -24% 10%;
+  opacity: .54;
+  animation: drift 31s ease-in-out -8s infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-9%, 5%, 0); opacity: .55 }
+  to { transform: translate3d(10%, -5%, 0); opacity: .95 }
+}
+
+.embers i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y, 66%);
+  width: .23rem;
+  height: .23rem;
+  border-radius: 50%;
+  background: #ffd39b;
+  box-shadow: 0 0 .42rem .11rem #f57839bb;
+  opacity: 0;
+  animation: rise 5.4s ease-out var(--delay) infinite;
+}
+
+.embers i:nth-child(1) { --x: 69%; --delay: -.5s }
+.embers i:nth-child(2) { --x: 71%; --delay: -3.2s }
+.embers i:nth-child(3) { --x: 76%; --delay: -1.6s }
+.embers i:nth-child(4) { --x: 78%; --delay: -3.9s }
+.embers i:nth-child(5) { --x: 82%; --delay: -2.5s }
+.embers i:nth-child(6) { --x: 85%; --delay: -4.8s }
+
+@keyframes rise {
+  0% { transform: translate3d(0, 0, 0) scale(.7); opacity: 0 }
+  18% { opacity: .82 }
+  58% { opacity: .35 }
+  100% { transform: translate3d(1rem, -5rem, 0) scale(.2); opacity: 0 }
+}
+
+.motion-control {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.motion-control input { accent-color: var(--gold); width: 1rem; height: 1rem }
+html:has(#pause-motion:checked) .mist::before,
+html:has(#pause-motion:checked) .mist::after,
+html:has(#pause-motion:checked) .embers i,
+html:has(#pause-motion:checked) .torch::after {
+  animation-play-state: paused;
+}
+
+@media (max-width: 650px) {
+  .embers { display: none }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .torch::after { animation: none }
+  .mist::before, .mist::after, .embers i, .torch::after { animation: none }
+  .motion-control { display: none }
 }
