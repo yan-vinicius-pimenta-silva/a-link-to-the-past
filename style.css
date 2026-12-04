@@ -71,11 +71,19 @@ section, footer { scroll-margin-top: 1.5rem }
   align-items: center;
   min-height: min(760px, 84svh);
   padding-block: clamp(4rem, 10vw, 8rem);
-  background: #111b2b;
+  background: radial-gradient(ellipse at 75% 53%, #25231f, #111722 46%, #0b1018 76%);
 }
 
-.hero-art { position: absolute; z-index: -3; inset: 0 }
-.hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0% }
+.hero-art { position: absolute; z-index: -3; inset: 0 0 0 auto; width: 55%; }
+.hero-art img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  margin-inline: auto;
+  object-fit: contain;
+  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 95%, transparent);
+}
 .hero::after {
   position: absolute;
   z-index: -1;
@@ -83,8 +91,8 @@ section, footer { scroll-margin-top: 1.5rem }
   pointer-events: none;
   content: "";
   background:
-    linear-gradient(0deg, var(--night), #0c101800 30%),
-    linear-gradient(90deg, #080b11a6, #080b1144 49%, transparent 70%);
+    linear-gradient(0deg, var(--night), #0c101800 16%),
+    linear-gradient(90deg, #080b1180, #080b1144 45%, transparent 65%);
 }
 
 .hero-content { padding-bottom: .25rem }
@@ -220,7 +228,8 @@ h2 { font-size: clamp(1.5rem, 3.4vw, 2.35rem); line-height: 1.16; text-wrap: bal
 @media (max-width: 650px) {
   .top-inner { padding-block: .85rem .52rem; flex-wrap: wrap; gap: .1rem 1.2rem }
   .hero { min-height: min(710px, 100svh); align-items: end; padding-block: 14rem 3rem }
-  .hero-art img { object-position: 67% 0% }
+  .hero-art { width: 100% }
+  .hero-art img { width: 100%; object-fit: cover; object-position: center top; mask-image: none }
   .hero::after { background: linear-gradient(0deg, #0c1018, #0b0e16f6 9%, #0b0e16d5 29%, #0b0e1666 53%, transparent 76%) }
   h1 { font-size: clamp(2.25rem, 9.4vw, 4rem) }
   .role { background: #0c1018e0; width: fit-content; max-width: 100%; padding: .13rem .35rem }
@@ -270,12 +279,12 @@ h2 { font-size: clamp(1.5rem, 3.4vw, 2.35rem); line-height: 1.16; text-wrap: bal
   animation: rise 5.4s ease-out var(--delay) infinite;
 }
 
-.embers i:nth-child(1) { --x: 69%; --delay: -.5s }
-.embers i:nth-child(2) { --x: 71%; --delay: -3.2s }
-.embers i:nth-child(3) { --x: 76%; --delay: -1.6s }
-.embers i:nth-child(4) { --x: 78%; --delay: -3.9s }
-.embers i:nth-child(5) { --x: 82%; --delay: -2.5s }
-.embers i:nth-child(6) { --x: 85%; --delay: -4.8s }
+.embers i:nth-child(1) { --x: 62%; --y: 41%; --delay: -.5s }
+.embers i:nth-child(2) { --x: 63%; --y: 39%; --delay: -3.2s }
+.embers i:nth-child(3) { --x: 72%; --y: 47%; --delay: -1.6s }
+.embers i:nth-child(4) { --x: 72.5%; --y: 46%; --delay: -3.9s }
+.embers i:nth-child(5) { --x: 76%; --y: 51%; --delay: -2.5s }
+.embers i:nth-child(6) { --x: 76.5%; --y: 50%; --delay: -4.8s }
 
 @keyframes rise {
   0% { transform: translate3d(0, 0, 0) scale(.7); opacity: 0 }
