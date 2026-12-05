@@ -88,52 +88,63 @@ body::after {
   gap: 1.5rem;
 }
 
-.hero {
-  isolation: isolate;
+body {
   position: relative;
+  isolation: isolate;
+}
+
+.tower-backdrop {
+  --illustration-width: max(100%, 27rem);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: grid;
+  grid-template-rows: clamp(11rem, 40vw, 36rem) minmax(0, 1fr) clamp(9rem, 30vw, 26rem);
   overflow: clip;
-  min-height: clamp(43rem, 63vw, 53.125rem);
+  pointer-events: none;
+  background: var(--page);
+}
+
+/* Three adjacent slices keep the roof and foundation in proportion.
+   The middle slice fills the space between the hero and footer. */
+.tower-band {
+  background-image: url("./nocturne-torre.jpg");
+  background-repeat: no-repeat;
+  background-position-x: left;
+}
+
+.tower-roof {
+  background-size: var(--illustration-width) 436%;
+  background-position-y: 10.3175%;
+}
+
+.tower-shaft {
+  background-size: var(--illustration-width) 290.666667%;
+  background-position-y: 47.086247%;
+}
+
+.tower-base {
+  background-size: var(--illustration-width) 622.857143%;
+  background-position-y: 77.777778%;
+}
+
+.tower-backdrop::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #080e1733, transparent 20%, #080e1726 45%, #080e1766 78%, #080e1799),
+    linear-gradient(90deg, #080e1714, #080e1728 17%, #080e17c7 37%, #080e17c0 68%, #080e1770);
+  content: "";
+}
+
+.hero {
+  position: relative;
+  min-height: clamp(41rem, 57vw, 49rem);
   display: grid;
   justify-items: end;
   align-items: center;
   padding: 6rem clamp(2.5rem, 7vw, 8rem) 5rem;
-  background:
-    radial-gradient(ellipse at 23% 42%, #133658 0%, transparent 66%),
-    linear-gradient(180deg, #0a1424, var(--page));
   text-align: center;
-}
-
-.hero-scene {
-  position: absolute;
-  z-index: -1;
-  inset: 0 auto 0 0;
-  aspect-ratio: 736 / 1308;
-  isolation: isolate;
-}
-
-.hero-scene::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background:
-    linear-gradient(to right, transparent 50%, #10284355 78%, #10253b 100%),
-    linear-gradient(to bottom, #080e174d 0%, transparent 15% 74%, var(--page) 100%);
-  mask-image: linear-gradient(to right, #000 52%, transparent 100%);
-}
-
-.hero-art {
-  height: 100%;
-  object-fit: contain;
-  mask-image: linear-gradient(to right, #000 68%, transparent 100%);
-}
-
-.hero::after {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 16%;
-  background: linear-gradient(to bottom, transparent, var(--page));
-  content: "";
 }
 
 .hero-copy {
@@ -144,11 +155,22 @@ body::after {
 }
 
 .hero h1 { font-size: clamp(2.6rem, 6.6vw, 4.5rem); line-height: 1.1; font-weight: 500; }
+.hero-copy { text-shadow: 0 2px 13px #080e17; }
 .hero-summary { width: min(100%, 33.125rem); letter-spacing: -.02em; }
 .archive-link { border: 1px solid var(--line); padding: .66rem 1.45rem; transition: background-color .18s, border-color .18s; }
 .archive-link:hover { background: rgb(229 223 209 / 8%); border-color: var(--ink); }
 
 .works { padding-block: 4rem 0; scroll-margin-top: 0; }
+.works, .about, .page-footer { text-shadow: 0 1px 10px #080e17; }
+
+@media (min-width: 900px) {
+  .frame {
+    width: auto;
+    max-width: 69rem;
+    margin-left: max(28vw, calc((100% - 56rem) / 2));
+    margin-right: clamp(2.5rem, 8vw, 10rem);
+  }
+}
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 2.25rem; }
 .projects, .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
 .project img { aspect-ratio: 538 / 310; height: auto; object-fit: cover; border: 1px solid var(--line); }
@@ -173,16 +195,10 @@ body::after {
     padding: 7rem 1.25rem 3.5rem;
   }
 
-  .hero-scene {
-    inset: 0 0 auto;
-    width: min(100%, 27rem);
-    margin-inline: auto;
-  }
-
-  .hero-art { mask-image: linear-gradient(to bottom, #000 64%, transparent 100%); }
-  .hero-scene::after {
-    background: linear-gradient(to bottom, #080e1733 0%, transparent 26% 45%, #080e1799 76%, var(--page) 100%);
-    mask-image: none;
+  .tower-backdrop::after {
+    background:
+      linear-gradient(180deg, #080e1726, transparent 12%, #080e17aa 37%, #080e17a6 82%, #080e1799),
+      linear-gradient(90deg, #080e1720, #080e1770 37%, #080e1799);
   }
 
   .hero-copy { width: min(100%, 36rem); }
@@ -197,7 +213,6 @@ body::after {
     min-height: clamp(39rem, 178vw, 62.25rem);
     padding-bottom: 2.5rem;
   }
-  .hero-scene { width: min(100%, 35rem); }
   .section-heading { display: grid; margin-bottom: 1.4rem; }
   .projects, .about { grid-template-columns: minmax(0, 1fr); }
   .projects { gap: 2.6rem; }
