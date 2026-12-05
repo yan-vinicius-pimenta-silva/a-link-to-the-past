@@ -207,7 +207,46 @@ body::after {
 @media (hover: hover) and (pointer: fine) {
   body { cursor: url("./nocturne-dragao.png") 2 9, auto; }
   a { cursor: url("./nocturne-dragao.png") 2 9, pointer; }
+
+  .dragon-pointer-active, .dragon-pointer-active * { cursor: none !important; }
 }
+
+.dragon-pointer {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+
+.dragon-pointer-active .dragon-pointer { display: block; }
+.dragon-pointer img[hidden] { display: none; }
+
+.dragon-pointer img {
+  position: absolute;
+  left: -19px;
+  top: -8px;
+  width: 62px;
+  max-width: none;
+}
+
+.dragon-pointer .dragon-flying {
+  left: -10px;
+  top: -31px;
+  width: 72px;
+  transform: scaleX(-1);
+}
+
+.dragon-switch {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  background: none;
+  text-align: inherit;
+}
+
+.dragon-switch:focus-visible { outline: 2px solid var(--ink); outline-offset: .25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
