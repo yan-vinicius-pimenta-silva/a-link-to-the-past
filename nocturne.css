@@ -18,7 +18,12 @@ body { line-height: 1.9; font-size: .875rem; }
 img { display: block; width: 100%; }
 a { color: var(--ink); text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
-h1, h2, h3 { color: var(--ink); line-height: 1.2; font-weight: 400; }
+h1, h2, h3 {
+  color: var(--ink);
+  font-family: "UnifrakturMaguntia", "Cinzel", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
 h2 { font-size: clamp(1.55rem, 3.45vw, 2.25rem); }
 h3 { font-size: clamp(1.2rem, 2.15vw, 1.5625rem); }
 .frame { width: min(69rem, calc(100% - clamp(2.5rem, 12vw, 9rem))); margin-inline: auto; }
@@ -108,7 +113,7 @@ body {
 /* Three adjacent slices keep the roof and foundation in proportion.
    The middle slice fills the space between the hero and footer. */
 .tower-band {
-  background-image: url("./nocturne-torre.jpg");
+  background-image: url("./nocturne-torre-4k.webp");
   background-repeat: no-repeat;
   background-position-x: left;
 }
@@ -154,7 +159,7 @@ body {
   width: min(56%, 45rem);
 }
 
-.hero h1 { font-size: clamp(2.6rem, 6.6vw, 4.5rem); line-height: 1.1; font-weight: 500; }
+.hero h1 { font-size: clamp(2.9rem, 7vw, 5.125rem); line-height: 1.1; }
 .hero-copy { text-shadow: 0 2px 13px #080e17; }
 .hero-summary { width: min(100%, 33.125rem); letter-spacing: -.02em; }
 .archive-link { border: 1px solid var(--line); padding: .66rem 1.45rem; transition: background-color .18s, border-color .18s; }
