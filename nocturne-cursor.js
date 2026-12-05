@@ -9,18 +9,18 @@
   cursor.className = 'dragon-pointer';
   cursor.setAttribute('aria-hidden', 'true');
 
+  let selected = 1;
   const dragons = ['picmix.com_521327.gif', 'graphics-dragons-950722.gif'].map((file, index) => {
     const dragon = new Image();
     dragon.alt = '';
     dragon.src = new URL(file, document.currentScript.src).href;
-    dragon.hidden = index !== 0;
+    dragon.hidden = index !== selected;
     if (index === 1) dragon.className = 'dragon-flying';
     cursor.append(dragon);
     return dragon;
   });
   document.body.append(cursor);
 
-  let selected = 0;
   let clicks = 0;
   let frame = 0;
   let point = null;
